@@ -1,0 +1,32 @@
+# build output
+app/build/
+app/dist/
+app/.dart_tool/
+app/.gradle/
+app/android/.gradle/
+app/android/local.properties
+app/windows/flutter/ephemeral/
+extension/dist/
+extension/core/data/
+extension/core/sing-box*
+extension/core/python/
+extension/python/
+__pycache__/
+*.pyc
+
+# large third-party binaries: fetched by tools/fetch-binaries.ps1, never committed
+app/android/app/libs/openvpn.aar
+app/android/app/src/main/jniLibs/*/libsingbox.so
+app/installer/deps/*.msi
+*.apk
+*.aab
+*.exe
+
+# signing keys and local secrets
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+*.ovpn
+state.json

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kia VPN</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="218" fill="none" stroke="currentColor" stroke-width="36"/><circle cx="256" cy="256" r="160" fill="currentColor"/><circle cx="256" cy="256" r="68" fill="var(--bg)"/></svg>
+    <h1>Kia VPN</h1>
+  </div>
+  <div class="head-end">
+    <select id="lang" class="lang" aria-label="Language"></select>
+  </div>
+</header>
+
+<div id="helperBox" class="box warn" hidden>
+  <b data-i18n="helperTitle">برنامه‌ی کمکی اجرا نیست.</b>
+  <p data-i18n-html="helperBody"></p>
+  <button id="recheck" class="ghost" data-i18n="recheck">بررسی دوباره</button>
+</div>
+
+<div id="coreBox" class="box warn" hidden>
+  <b data-i18n="coreTitle">sing-box نصب نیست.</b>
+  <p><span data-i18n="coreWhere"></span> <code id="coreWhere"></code></p>
+  <p data-i18n-html="coreBody"></p>
+</div>
+
+<section id="ctlSec">
+  <div class="card status">
+    <div class="status-top">
+      <span id="pill" class="pill off" data-i18n="off">قطع</span>
+      <span class="hint" id="subInfo"></span>
+    </div>
+    <button id="toggle" class="primary" data-i18n="connect">اتصال</button>
+    <label for="server" data-i18n="server">سرور</label>
+    <select id="server"><option value="" data-i18n="auto">خودکار (سریع‌ترین)</option></select>
+  </div>
+
+  <h2 data-i18n="what">چه چیزی از VPN رد شود؟</h2>
+  <div class="seg">
+    <label><input type="radio" name="mode" value="all"><span data-i18n="modeAll">کل ترافیک این مرورگر</span></label>
+    <label><input type="radio" name="mode" value="smart"><span data-i18n="modeSmart">فقط سایت‌های فهرست</span></label>
+  </div>
+
+  <div id="sitesBox" class="card" hidden>
+    <textarea id="sites" dir="ltr" rows="6" spellcheck="false" data-i18n-ph="sitesPh"></textarea>
+    <div class="row">
+      <button id="saveSites" class="ghost" data-i18n="saveSites">ذخیره‌ی فهرست</button>
+      <button id="resetSites" class="ghost" data-i18n="resetSites">فهرست پیش‌فرض</button>
+    </div>
+  </div>
+
+  <div class="row tools">
+    <button id="test" class="ghost" data-i18n="test">تست اتصال</button>
+    <button id="refresh" class="ghost" data-i18n="refresh">به‌روزرسانی سرورها</button>
+  </div>
+</section>
+
+<section id="subSec">
+  <h2 data-i18n="subsTitle">اشتراک‌ها</h2>
+  <div id="subList" class="card list"></div>
+
+  <details id="addBox" class="fold">
+    <summary data-i18n="addSubTitle">افزودن اشتراک</summary>
+    <div class="card">
+      <label for="sub" data-i18n="subLabel">لینک اشتراک یا لینک تکی (ss:// vless:// ssconf://)</label>
+      <input id="subName" type="text" data-i18n-ph="subNamePh" maxlength="60" autocomplete="off">
+      <textarea id="sub" dir="ltr" rows="2" placeholder="https://…   ss://…   ssconf://…   vless://…" autocomplete="off" spellcheck="false"></textarea>
+      <div class="row"><button id="addSub" class="solid" data-i18n="add">افزودن</button></div>
+    </div>
+  </details>
+
+  <details id="manage" class="fold">
+    <summary data-i18n="manage">فهرست سرورها (پینگ و حذف)</summary>
+    <div class="card">
+      <button id="pingAll" class="ghost solid" data-i18n="pingAll">پینگ همه‌ی سرورها</button>
+      <div id="serverList"></div>
+    </div>
+  </details>
+</section>
+
+<p id="msg" role="status"></p>
+<script src="i18n.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
